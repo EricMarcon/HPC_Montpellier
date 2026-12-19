@@ -1,7 +1,28 @@
 ---
 title: "Utilisation du cluster HPC"
-format: html
+format:
+  html:
+    number-sections: true
+    toc: true
+    code-links:
+    - text: "GitHub"
+      icon: github
+      href: https://github.com/EricMarcon/HPC_Montpellier
 editor: visual
+engine: knitr
+execute:
+  # show code chunk output
+  include: true
+  # Show the code in the output
+  echo: false
+  # Show messages
+  message: false
+  # Show warnings
+  warning: false
+  # Cache code results
+  cache: true
+  # No executable chunk
+  eval: false
 ---
 
 ## Documentation
