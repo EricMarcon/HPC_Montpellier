@@ -1,0 +1,82 @@
+---
+title: "Utilisation du cluster HPC"
+format: html
+editor: visual
+---
+
+## Documentation
+
+La documentation de la formation est sur [Gitlab](https://gitlab.in2p3.fr/isdm_formation/intro_slurm).
+
+La documentation générale est sur [https://docs.meso.umontpellier.fr/](https://docs.meso.umontpellier.fr/fr/HPC/NOTIONS/command)
+
+## Connexion
+
+Copier le mot de passe dans un fichier facile d'accès pour pouvoir le coller très souvent.
+
+Dans le terminal, exécuter
+
+```{bash}
+ssh marcone@io-login.meso.umontpellier.fr
+```
+
+et entrer le mot de passe (dans LastPass, commentaires de `umontpellier.fr`).
+
+## Préparation d'un script
+
+Ecrire le script localement en s'inspirant de l'exemple `hello.sh`.
+Attention à l'entête.
+
+Les fins de ligne doivent être au format Unix donc fixer les options du projet R en conséquence :
+
+- Tools / Project Options,
+- Code Editing,
+- Line Ending Conversion = Posix (LF).
+
+## Télécharger et exécuter un script pour SLURM
+
+Dans un shell local, exécuter
+
+```{bash}
+scp hello.sh marcone@io-login.meso.umontpellier.fr:scratch_marcone/
+```
+
+pour charger le script `hello.sh` dans le répertoire `scratch`.
+
+Dans le shell distant, exécuter
+
+```{bash}
+cd scratch_marcone
+sbatch hello.sh
+```
+
+pour soumettre le script.
+Il s'exécute sur la partition `cpu-dedicated` parce que je suis un utilisateur enregistré.
+
+Le fichier de sortie est `Resultat_Bonjour_xxx.out` comme indiqué dans l'entête du script.
+Pour le lire, exécuter
+
+```{bash}
+more Resultat_Bonjour_xxx.out
+```
+
+## Installer R
+
+Dans le script slurm, exécuter
+
+```{bash}
+module load bioinfo-ifb r/4.5.2
+```
+
+La version est à mettre à jour.
+Pour connaître la version la plus récente, exécuter
+
+```{bash}
+module spider r
+```
+
+Pour connaître le statut d'un job, exécuter
+
+```{bash}
+squeue --me
+```
